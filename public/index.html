@@ -1381,8 +1381,12 @@ var HEADLINE = { 1:1, 2:2, 3:3, 4:4, 5:5, 6:5, 7:6, 8:6, 9:7, 10:8 };
    Below the cliff the ladder loses most of its rounds, and since every game
    here returns 99% of turnover regardless, a strategy that loses more rounds
    AND stakes more per round is strictly worse than betting flat. Those counts
-   are Sandbox only. */
-var MART_PICKS = [3, 4, 6];
+   are Sandbox only.
+
+   EIGHT WAS ADDED 2026-11-16 ON REQUEST. It is the close call above the line -
+   it wins about half its rounds - and it ladders against 6 of 8 at 270x like
+   everything else here reads KENO_TARGET. 5, 7, 9 and 10 stay Sandbox only. */
+var MART_PICKS = [3, 4, 6, 8];
 function martOK(k){ return MART_PICKS.indexOf(k) !== -1; }
 
 function kenoTiers(k){
@@ -2146,7 +2150,7 @@ function setStrat(x){
   $$("#view-setup .split").forEach(function(sp){ sp.classList.toggle("bare", flat); });
   markLastCards();
   paintGameOpts();
-  /* martingale offers three counts, flat offers ten - and coming back to
+  /* martingale offers four counts, flat offers ten - and coming back to
      martingale off 9 picks has to land somewhere legal */
   var cur = $("pickSeg").querySelector("button.on");
   setPicks(cur ? +cur.getAttribute("data-k") : 6);

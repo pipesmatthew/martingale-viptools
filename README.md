@@ -86,7 +86,7 @@ returned a 3.5x consolation tier, and martingaling a 3.5x is not a strategy.
 Nothing on screen names the target. The ladder itself says it: a level is the
 payout long, and the round-over card tells you what hit.
 
-### Only 3, 4 and 6 can be laddered
+### Only 3, 4, 6 and 8 can be laddered
 
 A martingale is only a martingale if the level covers a real share of the wait
 for the tier it is priced against - that is what makes a hit recover everything
@@ -111,9 +111,10 @@ The Wald check makes that concrete: on 5, 7, 9 and 10 picks, three thousand runs
 out of three thousand ended at exactly minus the whole balance. Not usually -
 every one.
 
-So **martingale offers 3, 4 and 6**; Sandbox offers all ten. Eight is the
-only close call and it is left out: a ladder that loses half its rounds is not
-the thing the word describes.
+So **martingale offers 3, 4, 6 and 8**; Sandbox offers all ten. Eight is the
+only close call. It was left out at first, because a ladder that loses half its
+rounds is barely the thing the word describes, and added on 2026-11-16 by
+request. It ladders against 6 of 8 at 270x, so its levels are 270 and 135 spins.
 
 The pick row has no heading and sits directly under **Simulate Keno** at exactly
 that button's width, because it belongs to it. Ten of them at that width would
@@ -297,7 +298,7 @@ choice is stashed first and handed back when you return - otherwise a trip to
 the limbo sandbox left the ladder playing limbo, board card hidden, a game you
 never picked.
 
-**The ladder stays on high.** Its targets and its three laddered counts were
+**The ladder stays on high.** Its targets and its four laddered counts were
 chosen from those tiers, and medium would need its own analysis of which counts
 can be laddered at all before it would mean anything.
 
