@@ -903,8 +903,10 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:3px 0}
                  above the button rather than down with the run settings -->
             <label class="f" id="volRow" hidden><span>Volatility</span>
               <select id="volSel">
-                <option value="high">High</option>
+                <option value="classic">Classic</option>
+                <option value="low">Low</option>
                 <option value="med">Medium</option>
+                <option value="high" selected>High</option>
               </select></label>
             <button class="primary" id="btnSpin">Place Bet</button>
             <div class="playgrid two" id="extraRow">
@@ -1339,6 +1341,35 @@ var KENO_PAYS_MED = {
   9:  {3:2, 4:2.5, 5:5, 6:15, 7:100, 8:500, 9:1000},
   10: {3:1.6, 4:2, 5:4, 6:7, 7:26, 8:100, 9:500, 10:1000}
 };
+/* CLASSIC and LOW, read from Rainbet's own Keno bundle on 2026-12-14 (the
+   medium and high rows above matched it to the digit). Classic is Rainbet's
+   default: small top prizes, most of the return in the middle tiers. Low pays
+   the most often and keeps a long tail. Every row returns 98.6% to 99.1%. */
+var KENO_PAYS_CLASSIC = {
+  1:  {1:3.96},
+  2:  {1:1.9, 2:4.5},
+  3:  {1:1, 2:3.1, 3:10.4},
+  4:  {1:0.8, 2:1.8, 3:5, 4:22.5},
+  5:  {1:0.25, 2:1.4, 3:4.1, 4:16.5, 5:36},
+  6:  {2:1, 3:3.68, 4:7, 5:16.5, 6:40},
+  7:  {2:0.47, 3:3, 4:4.5, 5:14, 6:31, 7:60},
+  8:  {3:2.2, 4:4, 5:13, 6:22, 7:55, 8:70},
+  9:  {3:1.55, 4:3, 5:8, 6:15, 7:44, 8:60, 9:85},
+  10: {3:1.4, 4:2.25, 5:4.5, 6:8, 7:17, 8:50, 9:80, 10:100}
+};
+var KENO_PAYS_LOW = {
+  1:  {0:0.7, 1:1.85},
+  2:  {1:2, 2:3.8},
+  3:  {1:1.1, 2:1.38, 3:26},
+  4:  {2:2.2, 3:7.9, 4:90},
+  5:  {2:1.5, 3:4.2, 4:13, 5:300},
+  6:  {2:1.1, 3:2, 4:6.2, 5:100, 6:700},
+  7:  {2:1.1, 3:1.6, 4:3.5, 5:15, 6:225, 7:700},
+  8:  {2:1.1, 3:1.5, 4:2, 5:5.5, 6:39, 7:100, 8:800},
+  9:  {2:1.1, 3:1.3, 4:1.7, 5:2.5, 6:7.5, 7:50, 8:250, 9:1000},
+  10: {2:1.1, 3:1.2, 4:1.3, 5:1.8, 6:3.5, 7:13, 8:50, 9:250, 10:1000}
+};
+var KENO_TABLES = { high: KENO_PAYS_HIGH, med: KENO_PAYS_MED, classic: KENO_PAYS_CLASSIC, low: KENO_PAYS_LOW };
 /* The table in force. Everything downstream - the tiers, the stop rate, the
    draw, the strip - reads this one name, and derive() points it at whichever
    table the current run is playing. */
@@ -1636,7 +1667,7 @@ function loadState(){
     if (typeof d.muted === "boolean") S.muted = d.muted;
     if (typeof d.autoRate === "number") $("autoRate").value = clamp(d.autoRate, 0, 100);
     if (typeof d.stopWin === "number") $("stopWin").value = Math.max(0, d.stopWin);
-    if (d.vol === "med" || d.vol === "high"){ S.vol = d.vol; $("volSel").value = S.vol; }
+    if (KENO_TABLES.hasOwnProperty(d.vol)){ S.vol = d.vol; $("volSel").value = S.vol; }
   } catch (e) { /* corrupt or unavailable - start fresh */ }
 }
 
@@ -1683,7 +1714,7 @@ function derive(f){
   /* THE LADDER IS PRICED AGAINST THE HIGH TABLE - its targets and its three
      laddered counts were chosen from those tiers - so only the sandbox switches.
      Set before anything reads a payout. */
-  KENO_PAYS = (f.strat === "flat" && S.vol === "med") ? KENO_PAYS_MED : KENO_PAYS_HIGH;
+  KENO_PAYS = (f.strat === "flat" && KENO_TABLES[S.vol]) || KENO_PAYS_HIGH;
   var lmult = clamp(f.lmult, 1.02, 1e6);
   var c = {
     game: f.game, lmult: lmult,
@@ -3482,7 +3513,7 @@ $("btnSpin").addEventListener("click", function(){
 $("btnAuto").addEventListener("click", toggleAuto);
 $("autoRate").addEventListener("input", function(){ paintRate(); saveState(); });
 $("volSel").addEventListener("change", function(){
-  S.vol = $("volSel").value === "med" ? "med" : "high";
+  S.vol = KENO_TABLES.hasOwnProperty($("volSel").value) ? $("volSel").value : "high";
   /* a different paytable is a different game: what has been counted so far was
      counted under the old one */
   resetSessionStats();
